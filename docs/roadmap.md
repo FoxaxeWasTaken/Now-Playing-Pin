@@ -34,8 +34,8 @@ The riskiest questions (board idle current, display driver, connection interval)
 be answered with the real parts, and delivery takes time. Ordering does not wait for the
 software. These tickets belong to milestone M2.
 
-1. The board and the panel are ordered ([hardware.md](hardware.md), "Order"), with no spare
-   panel.
+1. The board and the panel were received on 2026-12-04 ([hardware.md](hardware.md),
+   "Order"), with no spare panel.
 2. Order a test battery: any protected cell of 100 mAh or more with the right connector is
    enough for the spikes.
 3. Make sure an instrument that measures microamperes is at hand (a suitable multimeter or a
@@ -131,7 +131,7 @@ No V2 code is written until V1 runs on real hardware.
 | --- | --- | --- |
 | The board's idle current is higher than assumed | The battery target is missed whatever the firmware does | Spike 0008, first thing on reception |
 | Android does not grant a low-power connection | Same | Spike 0004 |
-| The display library does not drive this panel on the EN05, or not in partial refresh | A display driver has to be written | Spike 0009 |
+| The display library does not drive this panel on the EN05, or not in partial refresh | A display driver has to be written | Spike 0009: the library works only with three changes. Keeping it changed or writing a driver is not decided |
 | The Spotify Code endpoint changes or disappears | The Spotify Code is lost, nothing else | Kept out of V1, QR code is the share view |
 | There is one pin and its glass breaks | Hardware work stops until a new panel arrives | Spare panel, case tested before wearing |
 | Months of work with nothing real to show | Loss of motivation | Milestones that end with a demo, hardware ordered early |

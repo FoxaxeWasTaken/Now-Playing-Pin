@@ -17,8 +17,10 @@ Keep this section up to date when it changes.
   CI job, and the first real code: the protocol messages, encoded and decoded in C++
   (`firmware/protocol/`) and in Kotlin (the app's `protocol` package) against the shared
   vectors.
-- The board and the panel are ordered (2026-11-26), not received. Nothing has been measured.
-  The test battery and the microampere instrument are not ordered yet.
+- The board and the panel were received on 2026-12-04. Spike 0009 drove the panel with
+  Seeed_GFX2 and three local changes; keeping the library or writing a driver is not decided.
+  Nothing has been measured. The test battery and the microampere instrument are not ordered
+  yet.
 - The builds: the Android app (`android`, an empty screen), the portable C++
   (`firmware-host`), the Arduino sketch (`firmware-sketch`, empty) and the enclosure
   (`enclosure`, the envelope only, OpenSCAD). The CI is complete: one job per part and every
@@ -208,6 +210,10 @@ What has already cost time, or would. Add to this list when a new one is found.
 - The Arduino core needs, on Linux, `adafruit-nrfutil` (0.5.3.post16, with pipx) and a
   `python` command, even just to compile. Install the core with the board index URL of
   `.github/workflows/ci.yml` and the version it pins.
+- Seeed_GFX2 v1.0.0 cannot be used as published on this panel: it does not compile on
+  Linux, every image comes out in negative, and partial refreshes pile up
+  ([spike 0009](docs/spikes/0009-display-driver.md)). The board is flashed by pressing reset
+  twice and copying a UF2 file to the USB drive that appears.
 - Not tried on hardware yet, read in sources ([docs/adr/0012-ble-security.md](docs/adr/0012-ble-security.md),
   [docs/firmware.md](docs/firmware.md)): the Bluetooth library accepts every pairing request;
   a wake from System OFF is a restart with a button held; the XIAO's flash draws current

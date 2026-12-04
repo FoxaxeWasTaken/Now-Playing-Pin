@@ -1,7 +1,9 @@
 # Hardware
 
-Status: **the board and the panel are ordered, not received. Nothing has been measured.**
-Every value below comes from a public page or file. Each one says where it comes from.
+Status: **the board and the panel were received on 2026-12-04 and drive each other
+([spike 0009](spikes/0009-display-driver.md)). Nothing has been measured.** Every value
+below comes from a public page or file, unless it says it was checked on the board. Each one
+says where it comes from.
 Anything tagged **[to verify]** must be confirmed on the real part before it is relied on.
 
 Sources, read on 2026-11-19 unless stated:
@@ -33,7 +35,8 @@ project uses the black and white one: it refreshes faster and supports partial r
 | Mounting holes | 4 holes, 2.5 mm **[to verify]** | PCB file |
 | Component side | All components on one face **[to verify]** | PCB file |
 | Board dimensions on the wiki | Not given | Wiki |
-| Sold with | A 24-pin adapter and a 24-pin FFC extension cable, no panel. The XIAO nRF52840 Plus module is not a separate item, and no page says whether it is soldered on **[to verify]** | "Part List" of the board's product page. The kit page, used for the order, has no part list |
+| Sold with | The XIAO nRF52840 Plus comes soldered on the board, and a 24-pin FFC extension cable is in the box. The product page also lists a 24-pin adapter, not looked for | Checked on the parcel, 2026-12-04. The adapter: "Part List" of the board's product page |
+| Bootloader | UF2 Bootloader 0.9.2-29-g6a9a6a3, SoftDevice S140 7.3.0, Board-ID nRF52840-SeeedXiao-v1. Pressing reset twice quickly shows a USB drive; copying a UF2 file to it flashes the board | `INFO_UF2.TXT` on that drive, 2026-12-04 |
 | Charging | "Built-in charging IC" | Wiki. The chip and the charge current are not given |
 | NFC | "Onboard NFC interface" | Wiki. No antenna is described |
 
@@ -69,8 +72,12 @@ firmware needs them.
 
 - Arduino core: "Seeed nRF52 Boards". Board: "Seeed XIAO nRF52840 Plus".
 - Display library: the wiki builds its EN05 examples on **Seeed_GFX2**.
-- The configuration for this board with the 2.13" panel is not given on the wiki. See
-  "Display driver" in [firmware.md](firmware.md).
+- Configuration that works for this board with the 2.13" panel, checked on the board:
+  `begin<Board_XIAO_ePaper_EN05, Config_Seeed_ePaper_2inch13_BW_SSD1680>()`, then
+  `setRotation(3)` for landscape. Seeed_GFX2 v1.0.0 needs three changes to drive it
+  correctly: see "Display driver" in [firmware.md](firmware.md).
+- A UF2 file is made from the compiled hex with the core's `uf2conv.py`, family
+  `0xADA52840`, start address `0x27000`.
 
 ## Battery
 
@@ -108,8 +115,8 @@ Kit(nRF52840) - EN05": one board and one panel, €24.36 in all.
 
 ## To check on reception
 
-- [ ] What is in the parcel: the XIAO module soldered on the board or not, the 24-pin adapter
-      and the extension cable.
+- [x] What is in the parcel: the XIAO module is soldered on, the extension cable is there.
+- [ ] Whether the 24-pin adapter is in the parcel.
 - [ ] Battery connector polarity with a multimeter, before plugging any battery.
 - [ ] Board and panel dimensions with calipers, including the height of the tallest
       components. They feed the enclosure parameters.

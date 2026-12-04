@@ -134,21 +134,25 @@ loss of link does not cost a refresh each time.
 
 ## Display driver
 
-- Library named by the Seeed wiki for the EN05: Seeed_GFX2.
-- Panel controller: SSD1680.
-- The configuration value for this board and this panel is not known. A value (508) was seen
-  in the older Seeed_GFX library **[to verify]**, and a forum thread reports a build failure
-  for that combination on the EN05.
-- The wiki examples only show full refresh.
+- Library named by the Seeed wiki for the EN05: Seeed_GFX2. Panel controller: SSD1680.
+- Checked on the board ([spike 0009](spikes/0009-display-driver.md)): full refresh, partial
+  refresh of the whole screen or of a window, and partial refresh after a sleep and a wake
+  all work, with Seeed_GFX2 v1.0.0 and three changes to it:
+  - four `#include` lines whose case differs from the file names, so it does not compile on
+    Linux, which the CI runs on;
+  - the bytes sent to the controller are not inverted, so every image comes out in negative;
+  - a partial refresh does not write the previous image into the controller, so images
+    pile up instead of replacing each other.
+- Not decided: keep the library with these changes, or write a small SSD1680 driver.
+- Not checked: a partial refresh after the display supply was cut, or after a restart. Until
+  then, the first refresh after a start-up is a full one.
 
-[Spike 0009](spikes/0009-display-driver.md) checks all of this on the real board. If the
-library does not work, the fallback is a small SSD1680 driver.
-
-The panel's own memory is in portrait, 122 columns stored in 128. The sketch converts the
-landscape framebuffer to that layout. The framebuffer uses the image layout of the protocol
-(1 is black, leftmost pixel in the most significant bit, [protocol.md](protocol.md)), and
-the conversion also inverts the bits if the panel stores white as 1. A 180° rotation is a build-time constant, because
-the side on which the panel is mounted in the case is not known yet.
+The panel's own memory is in portrait, 122 columns stored in 128, and stores white as 1
+(spike 0009). The sketch converts the landscape framebuffer to that layout and inverts the
+bits in the same pass. The framebuffer uses the image layout of the protocol (1 is black,
+leftmost pixel in the most significant bit, [protocol.md](protocol.md)). A 180° rotation is
+a build-time constant, because the side on which the panel is mounted in the case is not
+known yet.
 
 ## Firmware update
 
