@@ -16,7 +16,7 @@ endif()
 
 set(NPP_WARNINGS -Wall -Wextra -Werror)
 
-add_library(render render/screen.cpp)
+add_library(render render/framebuffer.cpp render/view.cpp)
 target_include_directories(render PUBLIC render)
 target_compile_options(render PRIVATE ${NPP_WARNINGS})
 
@@ -24,8 +24,12 @@ add_library(protocol protocol/protocol.cpp protocol/reassembly.cpp)
 target_include_directories(protocol PUBLIC protocol)
 target_compile_options(protocol PRIVATE ${NPP_WARNINGS})
 
+add_library(pbm sim/pbm.cpp)
+target_include_directories(pbm PUBLIC sim)
+target_compile_options(pbm PRIVATE ${NPP_WARNINGS})
+
 add_executable(sim sim/main.cpp)
-target_link_libraries(sim PRIVATE render)
+target_link_libraries(sim PRIVATE render pbm)
 target_compile_options(sim PRIVATE ${NPP_WARNINGS})
 
 include(FetchContent)
@@ -38,9 +42,10 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(doctest)
 
 enable_testing()
-add_executable(render_tests tests/screen_test.cpp)
-target_link_libraries(render_tests PRIVATE render doctest::doctest_with_main)
+add_executable(render_tests tests/render_test.cpp tests/sim_test.cpp)
+target_link_libraries(render_tests PRIVATE render pbm doctest::doctest_with_main)
 target_compile_options(render_tests PRIVATE ${NPP_WARNINGS})
+target_compile_definitions(render_tests PRIVATE NPP_TEST_DATA_DIR="${PROJECT_SOURCE_DIR}/tests/data")
 add_test(NAME render_tests COMMAND render_tests)
 
 add_executable(protocol_tests tests/protocol_test.cpp tests/reassembly_test.cpp)

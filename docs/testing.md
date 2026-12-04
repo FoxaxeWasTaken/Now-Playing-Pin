@@ -139,7 +139,9 @@ failing build.
 
 ## Level 3: golden images
 
-`firmware/sim` reads a test bundle and writes the framebuffer as an image.
+`firmware/sim` reads a cover and a text bitmap and writes the framebuffer as an image. It
+reads a test bundle once the pipeline test exists. The inputs and the golden images are in
+`firmware/tests/data/`.
 
 - One golden image per view and per state: cover view, share view, paused, disconnected, low
   battery, both badges together, unpaired screen, pairing screen with a passkey, sleep image.

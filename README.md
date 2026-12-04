@@ -61,7 +61,7 @@ firmware/     host build (CMake) of the portable C++
   pin/        Arduino sketch for the board (empty today)
   protocol/   portable C++ (encoding and decoding of the BLE messages)
   render/     portable C++ (framebuffer, layout, QR code)
-  sim/        PC executable that renders test packets to images
+  sim/        PC executable that renders the cover view to a PBM image
   tests/      unit tests of the portable C++ (doctest)
 enclosure/    parametric CAD (OpenSCAD), the envelope only today
 ```
