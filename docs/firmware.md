@@ -189,7 +189,8 @@ The rendering code (layout, QR code, icons) is **portable C++ with no Arduino de
 - `firmware/render/`: the library.
 - `firmware/protocol/`: the encoding and decoding of the protocol messages
   ([protocol.md](protocol.md)), with no Arduino dependency either.
-- `firmware/sim/`: a PC executable that takes test packets and writes PNG or PBM images.
+- `firmware/sim/`: a PC executable that reads a cover and a text bitmap as PBM files and
+  writes the cover view as a PBM image. Reading a test bundle comes with the pipeline test.
 
 The views can therefore be designed and tested before any hardware exists, and the Arduino
 sketch only has to push the framebuffer to the panel. How this code is tested is described

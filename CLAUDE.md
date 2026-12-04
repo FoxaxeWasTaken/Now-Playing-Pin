@@ -173,7 +173,10 @@ bash tools/check_mermaid.sh    # every Mermaid diagram renders (needs Docker)
 cmake -S firmware -B build/firmware                   # configure: warnings as errors, sanitizers
 cmake --build build/firmware --parallel               # build
 ctest --test-dir build/firmware --output-on-failure   # run the tests
-./build/firmware/sim                                  # run the simulator
+./build/firmware/sim <cover.pbm> <text.pbm> <out.pbm>   # render the cover view
+
+# Regenerate the golden image, only on purpose, and look at it before committing it:
+./build/firmware/sim firmware/tests/data/cover.pbm firmware/tests/data/text.pbm firmware/tests/data/golden/cover_view.pbm
 
 # Android app, from android/, on Linux or in WSL (JDK 21, Android SDK, see Known traps):
 ./gradlew testDebugUnitTest      # JVM unit tests
