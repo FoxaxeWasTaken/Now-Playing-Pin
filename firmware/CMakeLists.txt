@@ -20,7 +20,7 @@ add_library(render render/screen.cpp)
 target_include_directories(render PUBLIC render)
 target_compile_options(render PRIVATE ${NPP_WARNINGS})
 
-add_library(protocol protocol/protocol.cpp)
+add_library(protocol protocol/protocol.cpp protocol/reassembly.cpp)
 target_include_directories(protocol PUBLIC protocol)
 target_compile_options(protocol PRIVATE ${NPP_WARNINGS})
 
@@ -43,7 +43,7 @@ target_link_libraries(render_tests PRIVATE render doctest::doctest_with_main)
 target_compile_options(render_tests PRIVATE ${NPP_WARNINGS})
 add_test(NAME render_tests COMMAND render_tests)
 
-add_executable(protocol_tests tests/protocol_test.cpp)
+add_executable(protocol_tests tests/protocol_test.cpp tests/reassembly_test.cpp)
 target_link_libraries(protocol_tests PRIVATE protocol doctest::doctest_with_main)
 target_compile_options(protocol_tests PRIVATE ${NPP_WARNINGS})
 target_compile_definitions(protocol_tests PRIVATE NPP_VECTORS_DIR="${PROJECT_SOURCE_DIR}/../tools/vectors")

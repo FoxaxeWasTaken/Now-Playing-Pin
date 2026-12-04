@@ -286,6 +286,8 @@ Rules:
 - The pin compares the track counter by equality with the counter of the bundle in progress.
   A packet with any other value is dropped. The counter is not ordered, so a restart on
   either side cannot confuse it.
+- An End whose counter is not the bundle in progress gets a resend request for its counter.
+  The bundle in progress, if any, carries on.
 - A bundle always carries both images. The link may be empty: the pin then has no share
   view for that track.
 

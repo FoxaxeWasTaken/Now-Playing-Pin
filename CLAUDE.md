@@ -16,7 +16,7 @@ Keep this section up to date when it changes.
 - M1 in progress. The repository holds the documentation, the build of each part with its
   CI job, and the first real code: the protocol messages, encoded and decoded in C++
   (`firmware/protocol/`) and in Kotlin (the app's `protocol` package) against the shared
-  vectors.
+  vectors, and the reassembly of a bundle from its packets in C++.
 - The board and the panel were received on 2026-12-04. Spike 0009 drove the panel with
   Seeed_GFX2 and three local changes; the pin gets its own SSD1680 driver instead
   ([ADR-0017](docs/adr/0017-own-ssd1680-driver.md)), not written yet.

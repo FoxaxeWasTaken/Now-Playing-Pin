@@ -76,7 +76,7 @@ Two parts depend on Android and are kept thin:
 | Unit | What is tested |
 | --- | --- |
 | Packet decoder | Covered by the contract tests below |
-| Reassembly | Packets out of order, a duplicate, a missing chunk leading to a resend request, a packet whose counter differs from the bundle in progress dropped, a new bundle arriving in the middle of a transfer, CRC mismatch, an unknown protocol version refused |
+| Reassembly | Packets out of order, a duplicate, a missing chunk leading to a resend request, a packet whose counter differs from the bundle in progress dropped, a new bundle arriving in the middle of a transfer, CRC mismatch, an unknown protocol version refused, an image size the pin cannot place refused |
 | Share view | A link gives the QR code; no link gives no share view |
 | QR code | The rendered image is decoded again by a QR reader and gives back the original link, for a short link and for the longest link allowed |
 | Refresh triggers | With a clock passed as a parameter: one refresh per bundle, an icon drawn only after its delay, a burst of play and pause costs one refresh |
