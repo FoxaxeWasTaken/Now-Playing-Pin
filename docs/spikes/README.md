@@ -16,7 +16,7 @@ be made on evidence. The process is defined in
 | [0006](0006-app-preview-renderer.md) | How does the app preview stay identical to the pin? | No | Planned |
 | [0007](0007-cad-tool.md) | OpenSCAD or CadQuery? | No | Abandoned |
 | [0008](0008-board-idle-current.md) | How much does the board draw at rest? | Yes | Planned |
-| [0009](0009-display-driver.md) | Does the display library drive this panel on the EN05? | Yes | Planned |
+| [0009](0009-display-driver.md) | Does the display library drive this panel on the EN05? | Yes | Done |
 | [0010](0010-partial-refresh-ghosting.md) | Is partial refresh good enough on dithered covers? | Yes | Planned |
 | [0011](0011-legibility-at-scale.md) | At what distance are the title and artist readable? | No | Planned |
 | [0012](0012-pairing-and-reconnection.md) | Does passkey pairing hold, and does the phone still reconnect by itself? | Partly | Planned |

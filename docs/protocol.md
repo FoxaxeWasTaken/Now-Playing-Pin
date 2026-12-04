@@ -100,9 +100,9 @@ custom sleep image.
   bytes: 16 × 122 = 1,952 bytes for the cover, and the same for the text.
 - This is the layout of the binary PBM format (P4): the simulator writes an image by adding
   a header, and a buffer full of zeros is a white screen. The panel's own memory is in
-  portrait, and may store white as 1 **[to verify]** ([spike 0009](spikes/0009-display-driver.md)):
-  the sketch rotates the framebuffer into it and, if needed, inverts the bits in the same
-  pass ([firmware.md](firmware.md)).
+  portrait and stores white as 1, checked on the board
+  ([spike 0009](spikes/0009-display-driver.md)): the sketch rotates the framebuffer into it
+  and inverts the bits in the same pass ([firmware.md](firmware.md)).
 - The share link is printable ASCII, bytes 0x21 to 0x7E. Any other byte is refused.
 
 ## Messages
