@@ -92,6 +92,7 @@ Raw observations:
    before the inversion was understood. Its result cannot be judged and is not counted.
 10. Not tried: a partial refresh after the display supply was cut (the pin that switches it
     was not looked up), and after a restart of the pin.
+11. Step 5 was not run: the work for a driver is not estimated.
 
 Conclusion:
 
@@ -110,6 +111,5 @@ Conclusion:
 - [firmware.md](../firmware.md), "Display driver": what the library does and does not do on
   this panel. The panel stores white as 1, now recorded as checked there and in
   [protocol.md](../protocol.md).
-- Not decided: keep Seeed_GFX2 with the three changes, or write the small SSD1680 driver.
-  The method's fallback is the driver. The choice is the maintainer's, and it is an ADR either
-  way.
+- [ADR-0017](../adr/0017-own-ssd1680-driver.md): the pin gets its own SSD1680 driver rather
+  than a changed Seeed_GFX2.

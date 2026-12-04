@@ -23,6 +23,7 @@ One file per decision that shapes the project. The process is defined in
 | [0014](0014-arduino-seeed-nrf52-core.md) | Arduino with the Seeed nRF52 core | Accepted |
 | [0015](0015-only-chosen-apps-are-shown.md) | Only chosen apps are shown | Accepted |
 | [0016](0016-openscad-for-the-enclosure.md) | OpenSCAD for the enclosure | Accepted |
+| [0017](0017-own-ssd1680-driver.md) | Our own SSD1680 driver rather than Seeed_GFX2 | Accepted |
 
 ## Rules
 

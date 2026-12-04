@@ -143,9 +143,10 @@ loss of link does not cost a refresh each time.
   - the bytes sent to the controller are not inverted, so every image comes out in negative;
   - a partial refresh does not write the previous image into the controller, so images
     pile up instead of replacing each other.
-- Not decided: keep the library with these changes, or write a small SSD1680 driver.
+- The sketch therefore uses its own small SSD1680 driver, not the library
+  ([ADR-0017](adr/0017-own-ssd1680-driver.md)). It is not written yet.
 - Not checked: a partial refresh after the display supply was cut, or after a restart. Until
-  then, the first refresh after a start-up is a full one.
+  then, the first refresh after a start-up or after the supply was cut is a full one.
 
 The panel's own memory is in portrait, 122 columns stored in 128, and stores white as 1
 (spike 0009). The sketch converts the landscape framebuffer to that layout and inverts the

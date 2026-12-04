@@ -18,7 +18,8 @@ Keep this section up to date when it changes.
   (`firmware/protocol/`) and in Kotlin (the app's `protocol` package) against the shared
   vectors.
 - The board and the panel were received on 2026-12-04. Spike 0009 drove the panel with
-  Seeed_GFX2 and three local changes; keeping the library or writing a driver is not decided.
+  Seeed_GFX2 and three local changes; the pin gets its own SSD1680 driver instead
+  ([ADR-0017](docs/adr/0017-own-ssd1680-driver.md)), not written yet.
   Nothing has been measured. The test battery and the microampere instrument are not ordered
   yet.
 - The builds: the Android app (`android`, an empty screen), the portable C++
