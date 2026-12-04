@@ -92,6 +92,7 @@ Raw observations:
    before the inversion was understood. Its result cannot be judged and is not counted.
 10. Not tried: a partial refresh after the display supply was cut (the pin that switches it
     was not looked up), and after a restart of the pin.
+11. Step 5 was not run: the work for a driver is not estimated.
 
 Conclusion:
 

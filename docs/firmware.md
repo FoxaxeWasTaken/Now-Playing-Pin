@@ -146,7 +146,7 @@ loss of link does not cost a refresh each time.
 - The sketch therefore uses its own small SSD1680 driver, not the library
   ([ADR-0017](adr/0017-own-ssd1680-driver.md)). It is not written yet.
 - Not checked: a partial refresh after the display supply was cut, or after a restart. Until
-  then, the first refresh after a start-up is a full one.
+  then, the first refresh after a start-up or after the supply was cut is a full one.
 
 The panel's own memory is in portrait, 122 columns stored in 128, and stores white as 1
 (spike 0009). The sketch converts the landscape framebuffer to that layout and inverts the

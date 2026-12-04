@@ -17,8 +17,8 @@
   case (no build on Linux, where CI runs), bytes sent to the controller not inverted (every
   image in negative), and no previous image written before a partial refresh (images pile
   up). Its repository cannot be checked out on Windows, because of long paths.
-- The same spike showed which controller commands give the right result: image memories 0x24
-  (new) and 0x26 (previous), update control 0x22, then 0x20. The panel stores white as 1.
+- The same spike located both fixes at the writes to the controller's two image memories,
+  0x24 (new image) and 0x26 (previous image). The panel stores white as 1.
 
 ## Decision
 
@@ -44,6 +44,11 @@ controller's datasheet, and does not use Seeed_GFX2.
   from the board's schematic or from the library's board definition, and are
   **[to verify]** on the board until the driver runs.
 - Partial refresh after the display supply is cut, or after a restart, was not tried in
-  spike 0009. The driver starts with a full refresh after start-up until it is.
-- No effect on consumption is expected, since the same controller commands are sent. Deep
-  sleep of the panel stays a requirement ([power.md](../power.md)).
+  spike 0009. Until it is, the driver makes a full refresh after start-up and after the
+  display supply was cut. If cutting the supply between events forces a full refresh every
+  time, that costs current ([power.md](../power.md), the full refresh for every track).
+- The effect on consumption is not known until the driver runs, and nothing is measured. The
+  driver puts the panel in deep sleep after each refresh ([power.md](../power.md)).
+- The vendor's display examples no longer apply to the pin. The decision of
+  [ADR-0014](0014-arduino-seeed-nrf52-core.md) (Arduino, the Seeed core, Bluefruit) is
+  unchanged.
