@@ -75,7 +75,8 @@ firmware needs them.
 - Configuration that works for this board with the 2.13" panel, checked on the board:
   `begin<Board_XIAO_ePaper_EN05, Config_Seeed_ePaper_2inch13_BW_SSD1680>()`, then
   `setRotation(3)` for landscape. Seeed_GFX2 v1.0.0 needs three changes to drive it
-  correctly: see "Display driver" in [firmware.md](firmware.md).
+  correctly: see "Display driver" in [firmware.md](firmware.md). The firmware uses its own
+  driver instead ([ADR-0017](adr/0017-own-ssd1680-driver.md)).
 - A UF2 file is made from the compiled hex with the core's `uf2conv.py`, family
   `0xADA52840`, start address `0x27000`.
 

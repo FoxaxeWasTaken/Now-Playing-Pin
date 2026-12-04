@@ -131,7 +131,7 @@ No V2 code is written until V1 runs on real hardware.
 | --- | --- | --- |
 | The board's idle current is higher than assumed | The battery target is missed whatever the firmware does | Spike 0008, first thing on reception |
 | Android does not grant a low-power connection | Same | Spike 0004 |
-| The display library does not drive this panel on the EN05, or not in partial refresh | A display driver has to be written | Spike 0009: the library works only with three changes. Keeping it changed or writing a driver is not decided |
+| The display library does not drive this panel on the EN05, or not in partial refresh | A display driver has to be written | Spike 0009: the library works only with three changes, so the pin gets its own driver ([ADR-0017](adr/0017-own-ssd1680-driver.md)) |
 | The Spotify Code endpoint changes or disappears | The Spotify Code is lost, nothing else | Kept out of V1, QR code is the share view |
 | There is one pin and its glass breaks | Hardware work stops until a new panel arrives | Spare panel, case tested before wearing |
 | Months of work with nothing real to show | Loss of motivation | Milestones that end with a demo, hardware ordered early |
