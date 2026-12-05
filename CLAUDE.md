@@ -23,7 +23,8 @@ Keep this section up to date when it changes.
   ([ADR-0017](docs/adr/0017-own-ssd1680-driver.md)), not written yet.
   Nothing has been measured. The test battery and the microampere instrument are not ordered
   yet.
-- The builds: the Android app (`android`, an empty screen), the portable C++
+- The builds: the Android app (`android`, an empty screen; a notification listener logs the
+  media sessions and the Spotify broadcast in debug builds), the portable C++
   (`firmware-host`), the Arduino sketch (`firmware-sketch`, empty) and the enclosure
   (`enclosure`, the envelope only, OpenSCAD). The CI is complete: one job per part and every
   code quality tool of [docs/testing.md](docs/testing.md).

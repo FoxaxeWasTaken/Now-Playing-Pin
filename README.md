@@ -56,11 +56,12 @@ Details and the list of things to confirm are in [docs/hardware.md](docs/hardwar
 ```text
 docs/         design documents
 tools/        documentation checks, and the protocol test vectors (vectors/)
-android/      companion app (Kotlin, Gradle): the protocol code and an empty screen
+android/      companion app (Kotlin, Gradle): the protocol code, the media data sources, an empty screen
 firmware/     host build (CMake) of the portable C++
   pin/        Arduino sketch for the board (empty today)
   protocol/   portable C++ (encoding and decoding of the BLE messages)
   render/     portable C++ (framebuffer, layout, QR code)
+  state/      portable C++ (states, long presses, refresh triggers)
   sim/        PC executable that renders the cover view to a PBM image
   tests/      unit tests of the portable C++ (doctest)
 enclosure/    parametric CAD (OpenSCAD), the envelope only today
