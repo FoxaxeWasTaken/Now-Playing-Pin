@@ -113,7 +113,7 @@ The screen is refreshed on events only, never on a timer
 | Event | Refresh |
 | --- | --- |
 | A bundle is complete and checked | One, for the new track |
-| Playback state changes, same track | One, to add or remove the icon, once the state has been stable for a few seconds |
+| Playback state changes, same track | One, to add or remove the icon, once the state has been stable for about 5 s |
 | Link lost | One, to add the icon, once the link has been lost for about 30 s |
 | Link restored | If the disconnected badge is on screen and no bundle arrives within about 10 s of the hello: one, to remove it. Otherwise the bundle's own refresh removes it |
 | Battery goes under 20 % | None by itself: the icon appears with the next refresh |
@@ -189,6 +189,9 @@ The rendering code (layout, QR code, icons) is **portable C++ with no Arduino de
 - `firmware/render/`: the library.
 - `firmware/protocol/`: the encoding and decoding of the protocol messages
   ([protocol.md](protocol.md)), with no Arduino dependency either.
+- `firmware/state/`: the states, the long presses and the refresh triggers above, driven by
+  a clock passed as a parameter. It says which screen and which badges to show; drawing
+  them is left to the renderer.
 - `firmware/sim/`: a PC executable that reads a cover and a text bitmap as PBM files and
   writes the cover view as a PBM image. Reading a test bundle comes with the pipeline test.
 

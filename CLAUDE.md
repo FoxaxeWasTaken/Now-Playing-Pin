@@ -16,7 +16,8 @@ Keep this section up to date when it changes.
 - M1 in progress. The repository holds the documentation, the build of each part with its
   CI job, and the first real code: the protocol messages, encoded and decoded in C++
   (`firmware/protocol/`) and in Kotlin (the app's `protocol` package) against the shared
-  vectors, and the reassembly of a bundle from its packets in C++.
+  vectors; in C++, the reassembly of a bundle from its packets, the framebuffer with the
+  cover view in the simulator, and the state machine of the pin (`firmware/state/`).
 - The board and the panel were received on 2026-12-04. Spike 0009 drove the panel with
   Seeed_GFX2 and three local changes; the pin gets its own SSD1680 driver instead
   ([ADR-0017](docs/adr/0017-own-ssd1680-driver.md)), not written yet.
@@ -169,7 +170,7 @@ Read [docs/testing.md](docs/testing.md) before writing code. In short:
 pre-commit run --all-files     # every lint and check, exactly as in CI
 bash tools/check_mermaid.sh    # every Mermaid diagram renders (needs Docker)
 
-# Portable C++ (firmware/render, firmware/protocol, firmware/sim, firmware/tests), on Linux or in WSL:
+# Portable C++ (firmware/render, firmware/protocol, firmware/state, firmware/sim, firmware/tests), on Linux or in WSL:
 cmake -S firmware -B build/firmware                   # configure: warnings as errors, sanitizers
 cmake --build build/firmware --parallel               # build
 ctest --test-dir build/firmware --output-on-failure   # run the tests
@@ -231,8 +232,8 @@ not on the pin, following `docs/display-spec.md`. Only chosen apps are shown: Sp
 permission in V1.
 
 **Firmware (`firmware/`)**: Arduino, Seeed nRF52 core with Bluefruit. The screen is used in
-landscape, 250 × 122. `firmware/render/` and `firmware/protocol/` have no Arduino dependency
-and must build on a PC.
+landscape, 250 × 122. `firmware/render/`, `firmware/protocol/` and `firmware/state/` have no
+Arduino dependency and must build on a PC.
 After each refresh, the display and the QSPI flash go to deep sleep.
 
 **Enclosure (`enclosure/`)**: OpenSCAD 2021.01
