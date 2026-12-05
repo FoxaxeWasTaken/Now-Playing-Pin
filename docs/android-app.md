@@ -1,9 +1,9 @@
 # Android companion app
 
-Status: design. The project builds an empty app. The only code is the encoding and decoding
-of the protocol messages, in the `protocol` package, which has no Android import. Kotlin. This
-document describes V1
-([ADR-0010](adr/0010-v1-scope.md)).
+Status: design. The project builds an app with an empty screen. Its code is the encoding and
+decoding of the protocol messages, in the `protocol` package, which has no Android import, and
+the data sources below, in the `media` package, which only log what they receive for now.
+Kotlin. This document describes V1 ([ADR-0010](adr/0010-v1-scope.md)).
 
 The app does all the work: it watches playback, prepares the images and pushes them to the
 pin. Every data source is event driven. Nothing polls.
@@ -51,8 +51,11 @@ from the kind of id received, never by assuming a track.
 
 Any app on the phone can send this broadcast, so it is not trusted:
 
-- The id is accepted only if it has the exact shape of a Spotify track or episode id, and
-  only while the session being shown belongs to the Spotify app.
+- The id is accepted only if it has the exact shape of a Spotify track or episode id,
+  `spotify:track:` or `spotify:episode:` then 22 letters and digits (the length gives the
+  53-byte link of [protocol.md](protocol.md); the shape is **[to verify]** on the broadcasts
+  logged in [spike 0002](spikes/0002-metadata-event-timing.md)), and only while the session
+  being shown belongs to the Spotify app.
 - The title, the artist and the cover never come from the broadcast. They come from the
   media session.
 - A link always starts with a fixed scheme and host written in the code. The title and the
@@ -136,7 +139,7 @@ Expected content, from the Android documentation, to confirm when the app is sca
 | `REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE`, with a `CompanionDeviceService` | Be told when the pin is in range |
 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Ask to be excluded from battery optimisation |
 | `uses-feature android.software.companion_device_setup` | Companion association |
-| The notification listener service, with `BIND_NOTIFICATION_LISTENER_SERVICE` | Read media sessions |
+| The notification listener service, with `BIND_NOTIFICATION_LISTENER_SERVICE`, not exported | Read media sessions |
 
 - `BLUETOOTH_SCAN` is probably not needed, because the association goes through the system.
 - `INTERNET` is **not requested in V1**. It is only needed for the Spotify Code, which is
@@ -151,8 +154,10 @@ Expected content, from the Android documentation, to confirm when the app is sca
   sessions, and keeps nothing.
 - In V1 the app has no network permission: nothing leaves the phone except what goes to the
   pin.
-- Event logging exists only in debug builds. A log of what was played is a listening
-  history: it stays on the phone and is never committed.
+- Event logging exists only in debug builds: the release source set holds a logger that does
+  nothing. It writes to the phone's own log the time, the source, the event, the metadata
+  keys and a hash of the title, never the title, the artist or the Spotify id. A log of what
+  was played is still a listening history: it stays on the phone and is never committed.
 - What goes to the pin is shown in public, which is why only chosen apps are shown.
 
 ## User interface
