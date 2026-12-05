@@ -24,6 +24,11 @@ add_library(protocol protocol/protocol.cpp protocol/reassembly.cpp)
 target_include_directories(protocol PUBLIC protocol)
 target_compile_options(protocol PRIVATE ${NPP_WARNINGS})
 
+add_library(state state/pin.cpp)
+target_include_directories(state PUBLIC state)
+target_link_libraries(state PUBLIC protocol)
+target_compile_options(state PRIVATE ${NPP_WARNINGS})
+
 add_library(pbm sim/pbm.cpp)
 target_include_directories(pbm PUBLIC sim)
 target_compile_options(pbm PRIVATE ${NPP_WARNINGS})
@@ -53,3 +58,8 @@ target_link_libraries(protocol_tests PRIVATE protocol doctest::doctest_with_main
 target_compile_options(protocol_tests PRIVATE ${NPP_WARNINGS})
 target_compile_definitions(protocol_tests PRIVATE NPP_VECTORS_DIR="${PROJECT_SOURCE_DIR}/../tools/vectors")
 add_test(NAME protocol_tests COMMAND protocol_tests)
+
+add_executable(state_tests tests/state_test.cpp)
+target_link_libraries(state_tests PRIVATE state doctest::doctest_with_main)
+target_compile_options(state_tests PRIVATE ${NPP_WARNINGS})
+add_test(NAME state_tests COMMAND state_tests)
