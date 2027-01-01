@@ -17,13 +17,13 @@ repos:
         args: [--maxkb=1024]
       - id: detect-private-key
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.2
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
   - repo: https://github.com/Mateusz-Grzelinski/actionlint-py
@@ -35,12 +35,12 @@ repos:
     hooks:
       - id: zizmor              # workflow security: pinned actions, token scope, template injection
   - repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: v23.1.5
+    rev: v23.1.8
     hooks:
       - id: clang-format
         types_or: [c++, c]  # the default list also formats JSON
   - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-    rev: v2.16.0
+    rev: v2.17.0
     hooks:
       - id: pretty-format-kotlin  # ktlint; needs Java on the PATH
         args: [--autofix, --ktlint-version=1.8.0]
